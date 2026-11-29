@@ -1,0 +1,17 @@
+:root{--bg:#f4f6fb;--card:#fff;--pri:#2b5cd9;--txt:#1d2433;--mut:#6b7385;--bd:#e3e7f0}
+@media(prefers-color-scheme:dark){:root{--bg:#12151c;--card:#1b2030;--txt:#e8ebf3;--mut:#9aa3b8;--bd:#2c3347}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--txt)}
+header{background:var(--pri);color:#fff;padding:10px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+header a{color:#fff;text-decoration:none;font-size:14px;opacity:.9}header .brand{font-weight:700;font-size:18px;margin-right:12px}header .sp{flex:1}
+main{max-width:1150px;margin:20px auto;padding:0 16px}h1{font-size:24px;margin:0 0 16px}h2{font-size:17px;margin:24px 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:16px;overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}.kpi{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px}
+.kpi b{display:block;font-size:22px;margin-top:4px}.kpi span{color:var(--mut);font-size:13px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd)}th{color:var(--mut)}
+.alert{background:#fff3cd;color:#664d03;border:1px solid #ffe69c;padding:8px 12px;border-radius:8px;margin-bottom:8px;font-size:14px}
+.ok{background:#d1e7dd;color:#0f5132;padding:8px 12px;border-radius:8px;margin-bottom:12px}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.subnav a{padding:6px 12px;border-radius:20px;background:var(--card);border:1px solid var(--bd);color:var(--txt);text-decoration:none;font-size:14px}.subnav a.on{background:var(--pri);color:#fff}
+input,select,textarea{padding:7px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--txt);font:inherit}
+button,.btn{background:var(--pri);color:#fff;border:0;padding:8px 14px;border-radius:6px;cursor:pointer;text-decoration:none;font:inherit;display:inline-block}
+.form label{display:block;font-size:13px;color:var(--mut)}.form p{margin:8px 0}

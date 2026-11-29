@@ -1,0 +1,6 @@
+<div class="card"><table>
+<tr><% headers.forEach(function(h){ %><th><%= h %></th><% }) %></tr>
+<% if (rows.length) { rows.forEach(function(r){ %>
+<tr><% r.forEach(function(c){ %><td><%- (c && c.raw !== undefined) ? c.raw : esc(c) %></td><% }) %></tr>
+<% }) } else { %><tr><td colspan="<%= headers.length %>">Aucune donnée.</td></tr><% } %>
+</table></div>

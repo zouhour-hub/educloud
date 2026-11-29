@@ -1,0 +1,7 @@
+<%- include('../partials/header') %>
+<% if (err) { %><div class="alert">Identifiants incorrects.</div><% } %>
+<div style="max-width:420px">
+<%- include('../partials/form', { form: form }) %>
+<p>Pas encore de compte ? <a href="/signup">Créer mon école</a></p>
+</div>
+<%- include('../partials/footer') %>

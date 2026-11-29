@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title><%= title %> – EduCloud</title>
+<link rel="stylesheet" href="/css/style.css"></head><body>
+<header><span class="brand">🎓 EduCloud</span>
+<% nav.forEach(function(n){ %><a href="<%= n[0] %>"><%= n[1] %></a><% }) %>
+<span class="sp"></span>
+<% if (user) { %><span style="font-size:13px"><%= user.first_name %> <%= user.last_name %> · <%= ROLE_NAMES[user.role] %> · <%= user.school_name || "" %></span>
+<form method="post" action="/logout" style="margin:0"><button style="padding:4px 10px;background:#ffffff33">Déconnexion</button></form><% } %>
+</header>
+<main>
+<% if (flash) { %><div class="ok"><%= flash %></div><% } %>
+<h1><%= title %></h1>

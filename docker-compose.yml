@@ -1,0 +1,11 @@
+services:
+  educloud:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      SECRET_KEY: change-me-en-production
+    volumes:
+      - educloud-data:/data
+volumes:
+  educloud-data:

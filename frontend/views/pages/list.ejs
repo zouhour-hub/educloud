@@ -1,0 +1,9 @@
+<%- include('../partials/header') %>
+<% if (locals.intro) { %><p style="color:var(--mut)"><%= intro %></p><% } %>
+<% if (locals.subnav && subnav.length) { %><div class="subnav"><% subnav.forEach(function(s){ %><a href="<%= s.href %>"><%= s.label %></a><% }) %></div><% } %>
+<% if (locals.actions) { actions.forEach(function(a){ %><p><a class="btn" href="<%= a.href %>"><%= a.label %></a></p><% }) } %>
+<% if (locals.search) { %><form method="get" style="margin-bottom:12px"><input name="q" value="<%= q %>" placeholder="Rechercher..."> <button>OK</button></form><% } %>
+<% if (locals.selector) { %><form method="get" style="margin-bottom:12px"><select name="<%= selector.name %>" onchange="this.form.submit()"><% selector.options.forEach(function(o){ %><option value="<%= o[0] %>" <%= String(o[0]) === String(selector.value) ? "selected" : "" %>><%= o[1] %></option><% }) %></select></form><% } %>
+<% if (locals.form && form) { %><%- include('../partials/form', { form: form }) %><% } %>
+<% if (locals.headers) { %><%- include('../partials/table', { headers: headers, rows: rows }) %><% } %>
+<%- include('../partials/footer') %>

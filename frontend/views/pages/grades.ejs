@@ -1,0 +1,13 @@
+<%- include('../partials/header') %>
+<div class="card form"><form method="get" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+<div><label>Classe</label><select name="classroom"><% classrooms.forEach(function(c){ %><option value="<%= c.id %>" <%= String(c.id) === String(cid) ? "selected" : "" %>><%= c.name %></option><% }) %></select></div>
+<div><label>Matière</label><select name="subject"><% subjects.forEach(function(s){ %><option value="<%= s.id %>" <%= String(s.id) === String(sid) ? "selected" : "" %>><%= s.name %></option><% }) %></select></div>
+<div><label>Trimestre</label><select name="term"><% [1,2,3].forEach(function(t){ %><option value="<%= t %>" <%= String(t) === String(term) ? "selected" : "" %>>T<%= t %></option><% }) %></select></div>
+<button>Afficher</button></form></div>
+<% if (students.length) { %>
+<div class="card"><form method="post" action="/grades?classroom=<%= cid %>&subject=<%= sid %>&term=<%= term %>">
+<table><tr><th>Élève</th><th>Note /20</th></tr>
+<% students.forEach(function(s){ %><tr><td><%= s.name %></td><td><input type="number" step="0.25" min="0" max="20" name="g_<%= s.id %>" value="<%= s.value %>"></td></tr><% }) %>
+</table><p><button>Enregistrer les notes</button></p></form></div>
+<% } %>
+<%- include('../partials/footer') %>

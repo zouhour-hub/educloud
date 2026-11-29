@@ -1,0 +1,13 @@
+<%- include('../partials/header') %>
+<div class="subnav"><% subnav.forEach(function(s){ %><a href="<%= s.href %>" class="<%= s.on ? "on" : "" %>"><%= s.label %></a><% }) %></div>
+<% if (isStrategic) { %>
+<form method="get" class="card form" style="display:flex;gap:10px;align-items:end"><div><label>Scénario : croissance des effectifs (%)</label><input type="number" name="growth" value="<%= growth %>"></div><button>Simuler</button></form>
+<% } %>
+<% alerts.forEach(function(a){ %><div class="alert">⚠ <%= a %></div><% }) %>
+<div class="kpis"><% kpis.forEach(function(k){ %><div class="kpi"><span><%= k[0] %></span><b><%= k[1] %></b></div><% }) %></div>
+<div class="charts"><% charts.forEach(function(c){ %><div class="card"><b><%= c.title %></b><canvas id="<%= c.id %>" height="220"></canvas></div><% }) %></div>
+<% tables.forEach(function(t){ %><h2><%= t.title %></h2><%- include('../partials/table', { headers: t.headers, rows: t.rows }) %><% }) %>
+<script id="charts-data" type="application/json"><%- chartsJson %></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="/js/charts.js"></script>
+<%- include('../partials/footer') %>

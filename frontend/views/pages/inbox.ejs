@@ -1,0 +1,5 @@
+<%- include('../partials/header') %>
+<% if (messages.length) { messages.forEach(function(m){ %>
+<div class="card"><b><%= m.subject %></b><br><small style="color:var(--mut)"><%= m.n %> · <%= m.created_at %></small><p><%= m.body %></p></div>
+<% }) } else { %><div class="card">Aucun message.</div><% } %>
+<%- include('../partials/footer') %>
